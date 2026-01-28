@@ -17,15 +17,15 @@ const Resume: React.FC = () => {
     'Premiere Pro': 'adobepremierepro',
     'InDesign': 'adobeindesign'
   };
-  
+
   const handleDownload = () => {
     window.print();
   };
-  
+
   return (
     <div className="min-h-screen pt-40 pb-20 px-6 md:px-20 bg-[#121212] relative overflow-hidden">
       {/* SCANLINE OVERLAY */}
-      <div className="fixed inset-0 pointer-events-none z-[60] opacity-[0.05] bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] bg-[length:100%_2px,3px_100%]" />
+      <div className="fixed inset-0 pointer-events-none z-[60] opacity-[0.05] bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] bg-[length:100%_2px,3px_100%] no-print" />
       
       {/* BACKGROUND DECORATION */}
       <div className="fixed inset-0 pointer-events-none opacity-[0.02] z-0 overflow-hidden select-none">
@@ -36,7 +36,7 @@ const Resume: React.FC = () => {
       <div className="max-w-[1500px] mx-auto relative z-10">
         
         {/* HEADER: SYSTEM STATUS & DOWNLOAD */}
-        <div className="flex flex-col md:flex-row justify-between items-stretch md:items-center mb-16 bg-white text-black brutal-border brutal-shadow-blue p-2 gap-2">
+        <div className="flex flex-col md:flex-row justify-between items-stretch md:items-center mb-16 bg-white text-black brutal-border brutal-shadow-blue p-2 gap-2 no-print">
            <div className="flex items-center gap-4 bg-black text-white px-6 py-3 flex-grow md:flex-grow-0">
               <div className="flex gap-1.5">
                 <div className="w-3 h-3 rounded-full bg-[#FF007F] animate-pulse" />
@@ -50,7 +50,7 @@ const Resume: React.FC = () => {
              {">"} กำลังดาวน์โหลดข้อมูลประสบการณ์... สำเร็จ.
            </div>
 
-            <button 
+           <button 
              onClick={handleDownload}
              className="flex items-center justify-center gap-3 bg-[#FF007F] text-white px-8 py-3 font-black text-sm hover:bg-black transition-all hover-trigger brutal-border"
            >
@@ -73,7 +73,7 @@ const Resume: React.FC = () => {
                        alt="The Designer"
                      />
                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent md:hidden" />
-                     <div className="absolute bottom-4 left-4 flex gap-2">
+                     <div className="absolute bottom-4 left-4 flex gap-2 no-print">
                         <span className="bg-[#CCFF00] text-black px-2 py-0.5 text-[10px] font-black brutal-border">เวอร์ชัน 8.0</span>
                         <span className="bg-white text-black px-2 py-0.5 text-[10px] font-black brutal-border">ใช้งานอยู่</span>
                      </div>
@@ -221,7 +221,7 @@ const Resume: React.FC = () => {
             </div>
 
             {/* STICKER BRICK */}
-            <div className="p-10 bg-[#FF007F] text-white brutal-border -rotate-2 hover:rotate-0 transition-transform brutal-shadow group cursor-help">
+            <div className="p-10 bg-[#FF007F] text-white brutal-border -rotate-2 hover:rotate-0 transition-transform brutal-shadow group cursor-help no-print">
                <Quote size={40} className="mb-4 opacity-50 group-hover:scale-110 transition-transform" />
                <p className="text-2xl font-black uppercase leading-[0.9] tracking-tighter">
                   "โค้ดคือบทกวี<br/>
@@ -234,7 +234,7 @@ const Resume: React.FC = () => {
         </div>
 
         {/* BOTTOM MARQUEE DECORATION */}
-        <section className="mt-32 -mx-6 md:-mx-20 py-8 border-y-4 border-white bg-black/50 overflow-hidden flex whitespace-nowrap opacity-30 pointer-events-none">
+        <section className="mt-32 -mx-6 md:-mx-20 py-8 border-y-4 border-white bg-black/50 overflow-hidden flex whitespace-nowrap opacity-30 pointer-events-none no-print">
            <div className="flex animate-[marquee_15s_linear_infinite] gap-12 font-black text-4xl uppercase italic text-white">
              {[...Array(10)].map((_, i) => (
                <span key={i} className="flex items-center gap-8">

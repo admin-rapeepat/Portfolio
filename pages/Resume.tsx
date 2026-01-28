@@ -17,7 +17,11 @@ const Resume: React.FC = () => {
     'Premiere Pro': 'adobepremierepro',
     'InDesign': 'adobeindesign'
   };
-
+  
+  const handleDownload = () => {
+    window.print();
+  };
+  
   return (
     <div className="min-h-screen pt-40 pb-20 px-6 md:px-20 bg-[#121212] relative overflow-hidden">
       {/* SCANLINE OVERLAY */}
@@ -46,7 +50,10 @@ const Resume: React.FC = () => {
              {">"} กำลังดาวน์โหลดข้อมูลประสบการณ์... สำเร็จ.
            </div>
 
-           <button className="flex items-center justify-center gap-3 bg-[#FF007F] text-white px-8 py-3 font-black text-sm hover:bg-black transition-all hover-trigger brutal-border">
+            <button 
+             onClick={handleDownload}
+             className="flex items-center justify-center gap-3 bg-[#FF007F] text-white px-8 py-3 font-black text-sm hover:bg-black transition-all hover-trigger brutal-border"
+           >
              <Download size={18} /> ดาวน์โหลดประวัติ.PDF
            </button>
         </div>
